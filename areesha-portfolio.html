@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Areesha Akram — Python & ML Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:    #0B1120;
+      --indigo:  #1A2744;
+      --gold:    #C8A96E;
+      --gold-lt: #E2C992;
+      --cream:   #F5F0E8;
+      --slate:   #8A95A8;
+      --white:   #FFFFFF;
+      --card-bg: #111827;
+      --border:  rgba(200,169,110,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 18px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(11,17,32,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-glow {
+      position: absolute; top: 20%; right: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block; width: 36px; height: 1px;
+      background: var(--gold);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    h1 span { color: var(--gold); }
+    .hero-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.85rem, 1.8vw, 1rem);
+      color: var(--slate);
+      letter-spacing: 0.08em;
+      margin-bottom: 28px;
+    }
+    .hero-bio {
+      font-size: 1.05rem;
+      color: #B0BAC8;
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 13px 30px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none; border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .btn-outline {
+      padding: 13px 30px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 90px 48px; }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 48px;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: var(--gold);
+      margin-bottom: 48px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--indigo); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .about-text p {
+      color: #B0BAC8;
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+    .info-list { list-style: none; margin-top: 32px; }
+    .info-list li {
+      display: flex; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .info-list .label {
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      min-width: 120px;
+      text-transform: uppercase;
+    }
+    .info-list .val { color: var(--cream); }
+    .info-list a { color: var(--gold-lt); text-decoration: none; }
+    .info-list a:hover { text-decoration: underline; }
+
+    /* education card */
+    .edu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 28px 32px;
+      border-radius: 4px;
+    }
+    .edu-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .edu-card .uni {
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .edu-card .year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--slate);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--navy); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 28px 28px 24px;
+      border-radius: 4px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+    .skill-card h4 {
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    .skill-card p {
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--indigo); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 4px;
+      position: relative;
+      transition: border-color 0.25s, transform 0.2s;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .project-card:hover { border-color: rgba(200,169,110,0.5); transform: translateY(-4px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-tag {
+      display: inline-block;
+      background: rgba(200,169,110,0.12);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+    .project-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .project-card p {
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.65;
+    }
+
+    /* ── LANGUAGES ── */
+    #languages { background: var(--navy); }
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 600px;
+    }
+    .lang-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .lang-card .flag { font-size: 2rem; margin-bottom: 10px; }
+    .lang-card h4 { color: var(--white); font-weight: 600; margin-bottom: 4px; }
+    .lang-card span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--indigo);
+      text-align: center;
+    }
+    #contact .section-title { margin-bottom: 16px; }
+    #contact p {
+      color: #B0BAC8;
+      max-width: 480px;
+      margin: 0 auto 40px;
+      font-size: 1rem;
+    }
+    .contact-links {
+      display: flex; justify-content: center;
+      gap: 20px; flex-wrap: wrap;
+    }
+    .contact-chip {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      padding: 12px 22px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .contact-chip:hover { border-color: var(--gold); color: var(--gold); }
+    .contact-chip svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 32px 48px;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--slate);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { gap: 18px; }
+      section { padding: 60px 24px; }
+      #hero { padding: 100px 24px 60px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 540px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Areesha Akram</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for Internship</div>
+    <h1>Areesha<br/><span>Akram</span></h1>
+    <div class="hero-title">// Python Developer &nbsp;·&nbsp; ML Engineer &nbsp;·&nbsp; Creative Technologist</div>
+    <p class="hero-bio">
+      Final-year Computer Science student at the University of Agriculture Faisalabad, 
+      crafting intelligent systems at the intersection of Python development, machine learning, 
+      and creative design. I build things that are both technically solid and visually compelling.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <div class="section-title">Who I Am</div>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>
+        I'm Areesha Akram, a passionate Computer Science student and Python developer 
+        with a strong focus on machine learning and intelligent application development. 
+        Currently in my final year at UAF, I've built a diverse portfolio that spans 
+        IoT systems, cloud applications, predictive models, and interactive tools.
+      </p>
+      <p>
+        Beyond code, I bring a creative edge — I'm a professional graphic designer, 
+        video editor, and AI-driven content creator, which means I approach every 
+        technical project with both analytical rigor and visual intuition.
+      </p>
+      <p>
+        I'm actively seeking internship opportunities where I can apply my Python and 
+        ML skills to real-world challenges, contribute meaningfully to a team, and 
+        continue growing as an engineer.
+      </p>
+    </div>
+    <div class="fade-in">
+      <div class="edu-card" style="margin-bottom:24px;">
+        <h3>BS Computer Science</h3>
+        <div class="uni">University of Agriculture Faisalabad (UAF)</div>
+        <div class="year">// FINAL YEAR &nbsp;·&nbsp; 2021 – 2025</div>
+      </div>
+      <ul class="info-list">
+        <li>
+          <span class="label">Email</span>
+          <span class="val"><a href="mailto:akramaareesha67@gmail.com">akramaareesha67@gmail.com</a></span>
+        </li>
+        <li>
+          <span class="label">LinkedIn</span>
+          <span class="val"><a href="https://www.linkedin.com/in/areesha-akram-85220529a" target="_blank">linkedin.com/in/areesha-akram</a></span>
+        </li>
+        <li>
+          <span class="label">Degree</span>
+          <span class="val">BSCS — Final Year</span>
+        </li>
+        <li>
+          <span class="label">Location</span>
+          <span class="val">Pakistan</span>
+        </li>
+        <li>
+          <span class="label">Status</span>
+          <span class="val" style="color:var(--gold);">Open to Internships ✦</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 — Skills</div>
+  <div class="section-title">What I Bring</div>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🐍</div>
+      <h4>Python Development</h4>
+      <p>Building full-stack applications, automation tools, and backend services using Python, Flask, and SocketIO.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🤖</div>
+      <h4>Machine Learning</h4>
+      <p>Designing and training predictive models — from house price prediction to student grade forecasting and image classification.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🎨</div>
+      <h4>Graphic Design</h4>
+      <p>Professional-level visual design for branding, marketing materials, and digital content with a strong aesthetic sensibility.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🎬</div>
+      <h4>Video Editing</h4>
+      <p>End-to-end video production and editing — from raw footage to polished, publish-ready content across platforms.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">✨</div>
+      <h4>AI Ad Generation</h4>
+      <p>Leveraging AI tools to produce high-converting ad creatives, copy, and campaign assets at scale.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">💬</div>
+      <h4>Communication</h4>
+      <p>Fluent English speaker with strong written and verbal communication skills for professional and technical contexts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 — Projects</div>
+  <div class="section-title">Things I've Built</div>
+  <div class="divider"></div>
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div class="project-tag">Python · Flask · IoT</div>
+      <h3>Smart Home Automation System</h3>
+      <p>An IoT-based home automation platform with real-time device control, live data monitoring via Chart.js, and a Flask + SocketIO backend for instant communication.</p>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-tag">Python · API</div>
+      <h3>Google Search Tool</h3>
+      <p>A custom Python-powered search utility integrating Google's API to retrieve, filter, and display structured search results programmatically.</p>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-tag">Python · Flask · Cloud</div>
+      <h3>Smart Cloud Clinic System</h3>
+      <p>A cloud-based healthcare management platform handling patient records, appointment scheduling, and clinical data with a clean, responsive web interface.</p>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-tag">ML · Regression</div>
+      <h3>House Price Predictor</h3>
+      <p>A machine learning regression model trained on real estate datasets to accurately predict property prices based on location, size, and key features.</p>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-tag">ML · Classification</div>
+      <h3>Student Grade Predictor</h3>
+      <p>An ML classification model that analyses student performance indicators — attendance, scores, engagement — to predict academic outcomes.</p>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-tag">Python · Flutter</div>
+      <h3>Quiz Application</h3>
+      <p>A cross-platform quiz app rebuilt from a single-screen architecture into a polished eight-screen Flutter app with dynamic question flow and score tracking.</p>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-tag">ML · Computer Vision</div>
+      <h3>Image Predictor</h3>
+      <p>A deep learning image classification model capable of identifying and categorising visual content with high accuracy using convolutional neural networks.</p>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-tag">Python · Automation</div>
+      <h3>Instagram Automation Tool</h3>
+      <p>A Python automation tool for scheduling posts, managing interactions, and streamlining social media workflows on Instagram at scale.</p>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-tag">Python · Game Dev</div>
+      <h3>Tic Tac Toe Game</h3>
+      <p>A classic two-player Tic Tac Toe game built in Python with a clean GUI, win detection logic, and reset functionality.</p>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-tag">Python · Simulation</div>
+      <h3>Dice Simulator</h3>
+      <p>An interactive dice rolling simulator with probability tracking and visual feedback, demonstrating randomness and statistical distribution concepts.</p>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-tag">Python · Game Dev</div>
+      <h3>Ludo Game</h3>
+      <p>A fully functional digital Ludo board game built in Python, featuring multi-player support, turn-based logic, and complete game rule implementation.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="section-label">04 — Languages</div>
+  <div class="section-title">I Speak</div>
+  <div class="divider"></div>
+  <div class="lang-grid">
+    <div class="lang-card fade-in">
+      <div class="flag">🇬🇧</div>
+      <h4>English</h4>
+      <span>Fluent / Professional</span>
+    </div>
+    <div class="lang-card fade-in">
+      <div class="flag">🇵🇰</div>
+      <h4>Urdu</h4>
+      <span>Native</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">05 — Contact</div>
+  <div class="section-title">Let's Work Together</div>
+  <p>
+    I'm actively looking for internship opportunities in Python development, 
+    machine learning, or creative tech. If my profile fits what you're looking for — 
+    let's connect.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:akramaareesha67@gmail.com" class="contact-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+      akramaareesha67@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/areesha-akram-85220529a" target="_blank" class="contact-chip">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+        <rect x="2" y="9" width="4" height="12"/>
+        <circle cx="4" cy="4" r="2"/>
+      </svg>
+      LinkedIn Profile
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 &nbsp;·&nbsp; Areesha Akram &nbsp;·&nbsp; Crafted with purpose
+</footer>
+
+<script>
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
